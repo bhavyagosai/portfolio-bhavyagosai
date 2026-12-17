@@ -112,10 +112,13 @@ export default function LaptopMockup() {
 
     let screenMesh: THREE.Mesh;
 
-    // BlockWill's live site plays as a video layer over the screen while its
-    // project is in view. Loaded only when the projects section gets close.
+    // BlockWill's site plays as a video layer over the screen while its
+    // project is in view, scrubbed by scroll through that project. Loaded only
+    // when the projects section gets close.
     const BLOCKWILL_PROJECT_INDEX = 1;
     let video: HTMLVideoElement | null = null;
+    let videoTarget = 0; // 0..1 scroll progress through the BlockWill project
+    let videoTime = 0;
     let videoMesh: THREE.Mesh | null = null;
     const videoMat = new THREE.MeshBasicMaterial({
       transparent: true,
@@ -125,13 +128,14 @@ export default function LaptopMockup() {
     const loadScreenVideo = () => {
       if (video) return;
       video = document.createElement("video");
-      video.src = "/blockwill-screen.mp4";
+      video.src = "/blockwill-scroll.mp4";
       video.muted = true;
-      video.loop = true;
       video.playsInline = true;
       video.preload = "auto";
       const videoTex = new THREE.VideoTexture(video);
       videoTex.flipY = false;
+      // a paused video only presents new frames on seek
+      video.addEventListener("seeked", () => (videoTex.needsUpdate = true));
       videoMat.map = videoTex;
       videoMat.needsUpdate = true;
       video.load();
@@ -516,6 +520,16 @@ export default function LaptopMockup() {
         onEnter: loadScreenVideo,
       });
 
+      const projectEls = projectsContainerRef?.current?.children;
+      if (projectEls && projectEls.length > 1)
+        ScrollTrigger.create({
+          trigger: projectEls[BLOCKWILL_PROJECT_INDEX - 1],
+          start: "top 40%", // the lid has opened by now
+          endTrigger: projectEls[BLOCKWILL_PROJECT_INDEX],
+          end: "top bottom",
+          onUpdate: (self) => (videoTarget = self.progress),
+        });
+
       ScrollTrigger.create({
         trigger: projectsContainerRef?.current,
         start: "top bottom",
@@ -744,13 +758,14 @@ export default function LaptopMockup() {
       const show =
         activeProjectIndexRef.current === BLOCKWILL_PROJECT_INDEX &&
         video.readyState >= 2;
-      if (show && video.paused) {
-        video.currentTime = 0;
-        video.play().catch(() => {});
-      }
       videoMat.opacity += ((show ? 1 : 0) - videoMat.opacity) * 0.12;
       videoMesh.visible = videoMat.opacity > 0.01;
-      if (!show && !videoMesh.visible && !video.paused) video.pause();
+      if (!videoMesh.visible || !video.duration) return;
+
+      // ease toward the scroll position, and seek only once the last seek landed
+      videoTime += (videoTarget * video.duration - videoTime) * 0.15;
+      if (!video.seeking && Math.abs(video.currentTime - videoTime) > 1 / 24)
+        video.currentTime = videoTime;
     };
 
     let frameId = 0;

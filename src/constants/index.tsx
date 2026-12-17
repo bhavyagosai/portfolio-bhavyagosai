@@ -271,18 +271,6 @@ export const minorProjects = [
     link: "https://emaracomply.com/",
   },
   {
-    name: "BlockWill Partner Portal",
-    type: "BlockWill",
-    year: "2026",
-    link: "https://partner.blockwill.io/",
-  },
-  {
-    name: "BlockWill Demo",
-    type: "BlockWill",
-    year: "2025",
-    link: "https://demo.blockwill.io/",
-  },
-  {
     name: "BlockWill",
     type: "BlockWill",
     year: "2025",
