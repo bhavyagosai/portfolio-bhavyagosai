@@ -88,7 +88,7 @@
 \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
   \textbf{\Huge Bhavya Gosai} & Email: \href{mailto:hello@bhavyagosai.com}{hello@bhavyagosai.com}\\
   Head of Product @ BlockWill $\cdot$ Dubai, UAE & LinkedIn: \href{https://linkedin.com/in/bhavyagosai}{linkedin.com/in/bhavyagosai} \\
-  Portfolio: \href{https://bhavyagosai.com}{bhavyagosai.com} & Github: \href{https://github.com/bhavyagosai}{github.com/bhavyagosai}
+  Portfolio: \href{https://bhavyagosai.com}{bhavyagosai.com} & GitHub: \href{https://github.com/bhavyagosai}{github.com/bhavyagosai}
 \end{tabular*}
 
 %-----------SKILLS-----------------
@@ -97,7 +97,7 @@
 {\small
 \begin{tabularx}{0.97\textwidth}{@{}p{1.45in} X@{}}
   \textbf{$\bullet$ Languages}: & TypeScript, JavaScript, Python, Go, SQL, Bash, C++, Java, HTML, CSS \\
-  \textbf{$\bullet$ Frontend \& Mobile}: & Next.js, React.js, React Native (Expo), Capacitor, Vue.js, Redux, TailwindCSS, three.js, GSAP \\
+  \textbf{$\bullet$ Frontend \& Mobile}: & Next.js, React.js, React Native (Expo), Capacitor, Vue.js, Redux, Tailwind CSS, three.js, GSAP \\
   \textbf{$\bullet$ Backend \& Data}: & Node.js, tRPC, Prisma, Fastify, Express.js, PostgreSQL, MongoDB, GraphQL \\
   \textbf{$\bullet$ AI}: & Claude (Anthropic SDK), Azure OpenAI, Vercel AI SDK, MCP, ElevenLabs voice agents, LLM evals \\
   \textbf{$\bullet$ Infra}: & Docker, GitHub Actions, Azure, AWS, Vercel, Linux, Polygon \\
@@ -113,19 +113,19 @@
     {Head of Product}{Jan 2025 - Present}
     \resumeItemListStart
       \resumeItem{Product \& Team Leadership}
-        {Lead the product and engineering team behind \href{https://blockwill.io/}{BlockWill}, a \textbf{digital inheritance platform} for families and high-net-worth owners across the UAE and India (\href{https://blockwill.io/\#products}{SecureVault}, \href{https://blockwill.io/\#products}{DigiWish}, \href{https://blockwill.io/\#products}{VaultRelay}, \href{https://demo.blockwill.io/}{live demo}). Own the roadmap, user flows, release triage and QA.}
+        {Lead the product and engineering team behind \href{https://blockwill.io/}{BlockWill}, a \textbf{digital inheritance platform} for families and high-net-worth owners across the UAE and India (\href{https://blockwill.io/\#products}{SecureVault}, \href{https://blockwill.io/\#products}{DigiWish}, \href{https://blockwill.io/\#products}{VaultRelay}). Own the roadmap, user flows, release triage and QA.}
       \resumeItem{Zero-Knowledge Encryption}
-        {Designed \textbf{browser-side, zero-knowledge encryption} on the Web Crypto API: every file is sealed with \textbf{AES-256-GCM} (unique 96-bit IV) under a per-vault master key using \textbf{envelope encryption}. The master key is wrapped by a \textbf{Key Encryption Key} derived from the \textbf{WebAuthn PRF extension} of the owner's passkey or hardware key (YubiKey) via \textbf{HKDF} (NIST SP 800-56C), with a \textbf{PBKDF2-SHA256 (600k iterations)} path for the BlockWill Secret. The server only ever holds ciphertext and wrapped keys.}
+        {Designed \textbf{browser-side, zero-knowledge encryption} on the Web Crypto API. Every file is sealed with \textbf{AES-256-GCM} (unique 96-bit IV) under a per-vault master key using \textbf{envelope encryption}. The master key is wrapped by a \textbf{Key Encryption Key} derived from the \textbf{WebAuthn PRF extension} of the owner's passkey or hardware key (YubiKey) via \textbf{HKDF} (NIST SP 800-56C), with a \textbf{PBKDF2-SHA256 (600k iterations)} path for the BlockWill Secret. The server only ever holds ciphertext and wrapped keys.}
       \resumeItem{Authentication \& Data Protection}
         {\textbf{OPAQUE (aPAKE)} login so passwords never reach the server, \textbf{passkeys (WebAuthn / FIDO2)}, server-side \textbf{field-level AES-256-GCM} encryption of PII with \textbf{HMAC-SHA256 blind indexes} for search, re-authentication on sensitive actions, and remediation of an \textbf{external security audit}.}
       \resumeItem{Verified Wishes \& Conditional Release}
-        {\textbf{DigiWish} fingerprints signed wishes with \textbf{SHA-256} and anchors them on the \textbf{Polygon} blockchain with a Certificate of Immutability. \textbf{VaultRelay} releases access on executor declaration, inactivity or a \textbf{dead man's switch}, re-encrypting assets from the owner's master key into a per-beneficiary Legacy Vault key.}
+        {\textbf{DigiWish} fingerprints signed wishes with \textbf{SHA-256} and anchors them on the \textbf{Polygon} blockchain with a Certificate of Immutability. \textbf{VaultRelay} releases access on executor declaration, inactivity or a \textbf{dead man's switch}, re-encrypting assets into a per-beneficiary Legacy Vault key.}
       \resumeItem{Platform}
-        {Web app, PWA, \textbf{Capacitor iOS/Android} and an \textbf{Expo mobile app}, subscription billing, the advisor \href{https://partner.blockwill.io/}{Partner Portal}, and the \href{https://blockwill.io/}{blockwill.io} site with a \href{https://blockwill.io/developers}{developer API and MCP endpoint} for AI agents.}
+        {Web app (\href{https://demo.blockwill.io/}{live demo}), PWA, \textbf{Capacitor iOS/Android} and an \textbf{Expo mobile app}, subscription billing, the advisor \href{https://partner.blockwill.io/}{Partner Portal}, and the \href{https://blockwill.io/}{blockwill.io} site with a \href{https://blockwill.io/developers}{developer API and MCP endpoint} for AI agents.}
       \resumeItem{AI Legacy Expert}
-        {Built \href{https://aile.blockwill.io/}{AILE}, a \textbf{guided legacy-planning copilot} for the UAE and India: a deterministic \textbf{rule engine} decides outcomes while the LLM only converses and explains. \textbf{Claude and Azure OpenAI} adapters, an \textbf{ElevenLabs voice agent}, \textbf{AES-256-GCM encrypted sessions}, PDF reports and an \textbf{evaluation harness}.}
-      \resumeItem{EmaraComply}
-        {Built \href{https://emaracomply.com/}{EmaraComply}, a \textbf{KYC/AML compliance platform} for UAE firms: sanctions and PEP screening, registry checks, \textbf{OCR} on passports and Emirates IDs, and a \textbf{tamper-evident evidence ledger}.}
+        {Built \href{https://aile.blockwill.io/}{AILE}, a \textbf{guided legacy-planning copilot} for the UAE and India, where a deterministic \textbf{rule engine} decides outcomes and the LLM only converses and explains. \textbf{Claude and Azure OpenAI} adapters, an \textbf{ElevenLabs voice agent}, \textbf{AES-256-GCM encrypted sessions}, PDF reports and an \textbf{evaluation harness}.}
+      \resumeItem{Compliance Platform}
+        {Built \href{https://emaracomply.com/}{EmaraComply}, a \textbf{KYC/AML compliance platform} for UAE firms, with sanctions and PEP screening, registry checks, \textbf{OCR} on passports and Emirates IDs, and a \textbf{tamper-evident evidence ledger}.}
       \resumeItem{Engineering Platform}
         {\textbf{CI/CD on self-hosted Azure runners} with \textbf{signed releases} and one-step rollback, nightly off-site \textbf{backups with restore drills}, and internal \textbf{AI agent tools} for the team.}
     \resumeItemListEnd
@@ -135,7 +135,7 @@
     {SDE I (Internship + Full-time)}{Oct 2022 - Jan 2025}
     \resumeItemListStart
       \resumeItem{Led Major Platform Overhaul}
-        {Re-architected UI / UX for core platform pages handling \textbf{50M+ rows of live IoT data}, improving performance, navigation and reliability.}
+        {Re-architected UI/UX for core platform pages handling \textbf{50M+ rows of live IoT data}, improving performance, navigation and reliability.}
       \resumeItem{Scalable Data Visualization}
         {\textbf{Incremental loading and virtualized rendering} across dashboards and dropdowns, \textbf{reducing initial load time by 70\%}. Built real-time fleet and device dashboards with resizable charts, geofencing, session panels and device controls.}
       \resumeItem{Platform-Wide RBAC}
@@ -158,8 +158,8 @@
 %-----------OSS-----------------
 \section{OSS Contributions}
 \resumeSubHeadingListStart
-  \resumeSubItem{\href{https://app.onlydust.com/users/bhavyagosai/overview/}{OnlyDust}}
-    {Contributed to web3 open source projects through hackathons: \href{https://github.com/apibara/starknet-react/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starknet React} (parallel wallet polling), \href{https://github.com/walnuthq/super-scan/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Walnut SuperScan} and \href{https://github.com/walnuthq/starkflare/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starkflare} (UI pages from scratch), \href{https://github.com/kkrt-labs/kakarot-rpc/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Kakarot}, \href{https://github.com/dojoengine/dojo/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Dojo}, \href{https://github.com/keep-starknet-strange/joyboy/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Joyboy}, \href{https://github.com/lfglabs-dev/starknet.quest/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starknet-Quest}, \href{https://github.com/horuslabsio/Starknet-Scaffold/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starknet-Scaffold} and \href{https://github.com/AFK-AlignedFamKernel/afk_monorepo/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{AFK}.}
+  \resumeSubItem{\href{https://github.com/search?q=author\%3Abhavyagosai+is\%3Apr+is\%3Amerged&type=pullrequests}{Web3 Open Source}}
+    {Contributed through OnlyDust hackathons to \href{https://github.com/apibara/starknet-react/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starknet React} (parallel wallet polling), \href{https://github.com/walnuthq/super-scan/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Walnut SuperScan} and \href{https://github.com/walnuthq/starkflare/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starkflare} (UI pages from scratch), \href{https://github.com/kkrt-labs/kakarot-rpc/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Kakarot}, \href{https://github.com/dojoengine/dojo/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Dojo}, \href{https://github.com/keep-starknet-strange/joyboy/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Joyboy}, \href{https://github.com/lfglabs-dev/starknet.quest/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starknet-Quest}, \href{https://github.com/horuslabsio/Starknet-Scaffold/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starknet-Scaffold} and \href{https://github.com/AFK-AlignedFamKernel/afk_monorepo/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{AFK}.}
 \resumeSubHeadingListEnd
 
 %-----------PROJECTS-----------------
@@ -176,7 +176,7 @@
 \resumeSubHeadingListStart
   \resumeSubheading
     {Bachelor of Technology - Computer Engineering; CGPA: 9.6}{Anand, Gujarat, India}
-    {Charotar University of Science and Technology}{July 2019 - June 2023}
+    {Charotar University of Science and Technology}{Jul 2019 - Jun 2023}
 \resumeSubHeadingListEnd
 
 \end{document}

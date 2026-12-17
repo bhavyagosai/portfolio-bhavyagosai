@@ -15,7 +15,7 @@ export const laptopLinks = [
   "https://blockwill.io/",
   "https://bytebeam.io/",
   "https://lostferry.com/",
-  "https://app.onlydust.com/users/bhavyagosai/overview/",
+  "https://github.com/search?q=author%3Abhavyagosai+is%3Apr+is%3Amerged&type=pullrequests",
 ];
 
 export const projects = [
@@ -253,7 +253,7 @@ export const projects = [
       </>
     ),
     logo: <OnlydustLogo className="w-[25rem] h-[25rem]" />,
-    link: "https://app.onlydust.com/users/bhavyagosai/overview/",
+    link: "https://github.com/search?q=author%3Abhavyagosai+is%3Apr+is%3Amerged&type=pullrequests",
   },
 ];
 
