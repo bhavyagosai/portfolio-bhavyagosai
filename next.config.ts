@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:file(mac-noUv\\.glb|macbook-screen-texture\\.webp|keyboard-overlay\\.webp)",
+        source: "/:file(mac-noUv\\.glb|macbook-screen-texture\\.webp|keyboard-overlay\\.webp|blockwill-screen\\.mp4)",
         headers: [{ key: "Cache-Control", value: longCache }],
       },
     ];

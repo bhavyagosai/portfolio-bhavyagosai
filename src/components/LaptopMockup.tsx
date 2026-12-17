@@ -112,6 +112,31 @@ export default function LaptopMockup() {
 
     let screenMesh: THREE.Mesh;
 
+    // BlockWill's live site plays as a video layer over the screen while its
+    // project is in view. Loaded only when the projects section gets close.
+    const BLOCKWILL_PROJECT_INDEX = 1;
+    let video: HTMLVideoElement | null = null;
+    let videoMesh: THREE.Mesh | null = null;
+    const videoMat = new THREE.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0,
+      side: THREE.BackSide,
+    });
+    const loadScreenVideo = () => {
+      if (video) return;
+      video = document.createElement("video");
+      video.src = "/blockwill-screen.mp4";
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "auto";
+      const videoTex = new THREE.VideoTexture(video);
+      videoTex.flipY = false;
+      videoMat.map = videoTex;
+      videoMat.needsUpdate = true;
+      video.load();
+    };
+
     // GLTF loader
     const loader = new GLTFLoader();
     loader.load("/mac-noUv.glb", (glb: any) => {
@@ -141,6 +166,12 @@ export default function LaptopMockup() {
       screenMesh.position.set(0, 10.5, -0.11);
       screenMesh.rotation.set(Math.PI, 0, 0);
       lidGroup.add(screenMesh);
+
+      videoMesh = new THREE.Mesh(screenMesh.geometry, videoMat);
+      videoMesh.position.set(0, 10.5, -0.1);
+      videoMesh.rotation.set(Math.PI, 0, 0);
+      videoMesh.visible = false;
+      lidGroup.add(videoMesh);
 
       const screenLight = new THREE.RectAreaLight(0xffffff, 1.5, 29.4, 20);
       screenLight.position.set(0, 10.5, 0);
@@ -480,6 +511,13 @@ export default function LaptopMockup() {
 
       ScrollTrigger.create({
         trigger: projectsContainerRef?.current,
+        start: "top 300%",
+        once: true,
+        onEnter: loadScreenVideo,
+      });
+
+      ScrollTrigger.create({
+        trigger: projectsContainerRef?.current,
         start: "top bottom",
         end: "bottom bottom",
         scrub: 0.3,
@@ -701,8 +739,23 @@ export default function LaptopMockup() {
       renderer.setSize(container.clientWidth, container.clientHeight);
     };
 
+    const updateScreenVideo = () => {
+      if (!video || !videoMesh) return;
+      const show =
+        activeProjectIndexRef.current === BLOCKWILL_PROJECT_INDEX &&
+        video.readyState >= 2;
+      if (show && video.paused) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }
+      videoMat.opacity += ((show ? 1 : 0) - videoMat.opacity) * 0.12;
+      videoMesh.visible = videoMat.opacity > 0.01;
+      if (!show && !videoMesh.visible && !video.paused) video.pause();
+    };
+
     let frameId = 0;
     const tick = () => {
+      updateScreenVideo();
       orbit.update();
       camera.lookAt(0, 0, 0);
       lightHolder.quaternion.copy(camera.quaternion);
@@ -722,6 +775,11 @@ export default function LaptopMockup() {
 
     teardownRef.current = () => {
       cancelAnimationFrame(frameId);
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
       if (!isTouchScreen && isDesktop)
         window.removeEventListener("pointermove", checkHover);
 
