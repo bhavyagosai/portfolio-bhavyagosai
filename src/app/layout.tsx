@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${siteConfig.ogImage}`,
-        alt: "Bhavya Gosai - Passionate Developer",
+        alt: "Bhavya Gosai - Head of Product @ BlockWill",
       },
     ],
   },
@@ -153,13 +153,20 @@ export default function RootLayout({
               sameAs: [
                 "https://twitter.com/bhaxvya",
                 "https://github.com/bhavyagosai",
+                "https://linkedin.com/in/bhavyagosai",
               ],
-              jobTitle: "Software Engineer",
-              description: "Creative developer and animation enthusiast",
+              jobTitle: "Head of Product",
+              worksFor: {
+                "@type": "Organization",
+                name: "BlockWill",
+                url: "https://blockwill.io",
+              },
+              description:
+                "Head of Product at BlockWill. Product-minded engineer and creative developer.",
               address: {
                 "@type": "PostalAddress",
-                addressLocality: "Vadodara",
-                addressCountry: "India",
+                addressLocality: "Dubai",
+                addressCountry: "United Arab Emirates",
               },
             }).replace(/</g, "\\u003c"),
           }}

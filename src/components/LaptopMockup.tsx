@@ -247,7 +247,7 @@ export default function LaptopMockup() {
             y: 0,
           },
           {
-            y: 0.34,
+            y: 0.291,
             ease: "power2.inOut",
           }
         );
@@ -259,10 +259,10 @@ export default function LaptopMockup() {
         .fromTo(
           screenTex.offset,
           {
-            y: 0.42,
+            y: 0.36,
           },
           {
-            y: 0.85,
+            y: 0.871,
             ease: "none",
           }
         );
@@ -514,7 +514,7 @@ export default function LaptopMockup() {
         },
         onLeaveBack: () => {
           gsap.set(screenTex.offset, {
-            y: 0.34,
+            y: 0.291,
           });
           gsap.to(laptopLidProgress, {
             value: 0.7,
@@ -527,7 +527,7 @@ export default function LaptopMockup() {
         },
         onLeave: () => {
           gsap.set(screenTex.offset, {
-            y: 0.42,
+            y: 0.36,
           });
           gsap.to(laptopLidProgress, {
             value: 0.7,

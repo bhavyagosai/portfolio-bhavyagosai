@@ -2,7 +2,7 @@ import { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
   name: "Bhavya Gosai",
-  description: "Passionate Developer",
+  description: "Head of Product @ BlockWill. Product-minded engineer.",
   url: "https://bhavyagosai.com",
   ogImage: "https://bhavyagosai.com/og.png",
   links: {

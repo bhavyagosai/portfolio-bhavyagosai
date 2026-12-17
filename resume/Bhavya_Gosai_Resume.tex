@@ -1,0 +1,180 @@
+%-------------------------
+% Resume of Bhavya Gosai
+% Build: tectonic resume/Bhavya_Gosai_Resume.tex --outdir public
+%------------------------
+
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=blue,
+  pdftitle={Bhavya Gosai - Resume},
+  pdfauthor={Bhavya Gosai}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.53in}
+\addtolength{\evensidemargin}{-0.375in}
+\addtolength{\textwidth}{1.06in}
+\addtolength{\topmargin}{-.62in}
+\addtolength{\textheight}{1.22in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item\small{
+    \textbf{#1}{: #2 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeItemNH}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-3pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Huge Bhavya Gosai} & Email: \href{mailto:hello@bhavyagosai.com}{hello@bhavyagosai.com}\\
+  Head of Product @ BlockWill $\cdot$ Dubai, UAE & LinkedIn: \href{https://linkedin.com/in/bhavyagosai}{linkedin.com/in/bhavyagosai} \\
+  Portfolio: \href{https://bhavyagosai.com}{bhavyagosai.com} & Github: \href{https://github.com/bhavyagosai}{github.com/bhavyagosai}
+\end{tabular*}
+
+%-----------SKILLS-----------------
+\section{Skills Summary}
+\vspace{2pt}
+{\small
+\begin{tabularx}{0.97\textwidth}{@{}p{1.45in} X@{}}
+  \textbf{$\bullet$ Languages}: & TypeScript, JavaScript, Python, Go, SQL, Bash, C++, Java, HTML, CSS \\
+  \textbf{$\bullet$ Frontend \& Mobile}: & Next.js, React.js, React Native (Expo), Capacitor, Vue.js, Redux, TailwindCSS, three.js, GSAP \\
+  \textbf{$\bullet$ Backend \& Data}: & Node.js, tRPC, Prisma, Fastify, Express.js, PostgreSQL, MongoDB, GraphQL \\
+  \textbf{$\bullet$ AI}: & Claude (Anthropic SDK), Azure OpenAI, Vercel AI SDK, MCP, ElevenLabs voice agents, LLM evals \\
+  \textbf{$\bullet$ Infra \& Security}: & Docker, GitHub Actions, Azure, AWS, Vercel, Linux, E2E encryption, OPAQUE, passkeys \\
+\end{tabularx}}
+\vspace{-4pt}
+
+%-----------EXPERIENCE-----------------
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {\href{https://blockwill.io/}{BlockWill}}{Dubai, UAE}
+    {Head of Product}{Jan 2025 - Present}
+    \resumeItemListStart
+      \resumeItem{Product Leadership}
+        {Lead product for a \textbf{digital inheritance platform} for families and high-net-worth owners across the UAE and India (\textbf{SecureVault, DigiWish, VaultRelay}). Own the roadmap, user flows, release triage and QA, and remain the \textbf{top contributor to the core app (3,600+ commits)}.}
+      \resumeItem{Zero-Knowledge Vault}
+        {Shipped \textbf{client-side encryption}: vault files are encrypted on the owner's device, so even BlockWill cannot read them. Added \textbf{OPAQUE} password login, \textbf{passkeys}, field-level \textbf{AES-256} encryption with searchable hashes, KYC and re-verification on sensitive actions, and led the fixes for an \textbf{external security audit}.}
+      \resumeItem{Verified Wishes \& Conditional Release}
+        {Built \textbf{DigiWish}, signed wishes anchored on the \textbf{Polygon} blockchain with a Certificate of Immutability, and \textbf{VaultRelay}, which releases access to beneficiaries on executor declaration, inactivity or a \textbf{dead man's switch}, with a cooldown to cancel false triggers.}
+      \resumeItem{Multi-Platform}
+        {Web app, PWA, \textbf{Capacitor iOS/Android} builds and an \textbf{Expo mobile app}, plus subscription billing and an \textbf{advisor partner portal} with referral plans.}
+      \resumeItem{AI Legacy Expert}
+        {Built a \textbf{guided legacy-planning copilot} for the UAE and India: a deterministic \textbf{rule engine} over jurisdiction knowledge packs decides outcomes while the LLM only converses and explains. \textbf{Claude and Azure OpenAI} adapters, an \textbf{ElevenLabs voice agent}, encrypted sessions, PDF reports and an \textbf{evaluation harness} with simulated clients.}
+      \resumeItem{New Products}
+        {Built a \textbf{KYC/AML compliance platform} for UAE compliance officers (sanctions and PEP screening, registry checks, \textbf{OCR} on passports and Emirates IDs, tamper-evident evidence ledger) and the \href{https://blockwill.io/}{blockwill.io} marketing site (Next.js, three.js, SEO and AI-crawler readiness).}
+      \resumeItem{Engineering Platform}
+        {Set up \textbf{CI/CD on self-hosted Azure runners} with signed releases and one-step rollback, a self-hosted project tracker with a GitHub bridge, nightly off-site \textbf{backups with restore drills}, and internal \textbf{AI agent tools} for the team.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {\href{https://bytebeam.io/}{Bytebeam}}{Remote - Bengaluru, India}
+    {SDE I (Internship + Full-time)}{Oct 2022 - Jan 2025}
+    \resumeItemListStart
+      \resumeItem{Led Major Platform Overhaul}
+        {Re-architected UI / UX for core platform pages handling \textbf{50M+ rows of live IoT data}, improving performance, navigation and reliability.}
+      \resumeItem{Scalable Data Visualization}
+        {\textbf{Incremental loading and virtualized rendering} across dashboards and dropdowns, \textbf{reducing initial load time by 70\%}. Built real-time fleet and device dashboards with resizable charts, geofencing, session panels and device controls.}
+      \resumeItem{Platform-Wide RBAC}
+        {Granular, \textbf{hierarchical permissions} (View, Edit, Create, Delete) across dashboards, alerts, device management and actions.}
+      \resumeItem{Ownership}
+        {Built the \textbf{Live OTA Actions module with Phased Rollouts}, an \textbf{Alerts Dashboard} with live logs and SMS, Email and WhatsApp notifications, and a \textbf{DBC Parser Management interface}.}
+      \resumeItem{UI Library \& Data UX}
+        {Created a \textbf{proprietary UI library} replacing third-party dependencies, and \textbf{server-side filtering, sorting and paginated search} with chained, multi-value filters.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {\href{https://lostferry.com/}{Lost Ferry Interactive}}{Remote - Mumbai, India}
+    {Frontend Engineer}{Jan 2022 - May 2023}
+    \resumeItemListStart
+      \resumeItemNH{Delivered client projects end to end: \textbf{Flameback Capital} (algorithm-based investment portfolio platform), \textbf{CHZ Cycling} (e-commerce storefront) and \textbf{Satma CE} (traceability SaaS for the circular economy).}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------OSS-----------------
+\section{OSS Contributions}
+\resumeSubHeadingListStart
+  \resumeSubItem{\href{https://app.onlydust.com/users/bhavyagosai/overview/}{OnlyDust}}
+    {Contributed to web3 open source projects through hackathons: \href{https://github.com/apibara/starknet-react/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starknet React} (parallel wallet polling), \href{https://github.com/walnuthq/super-scan/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Walnut SuperScan} and \href{https://github.com/walnuthq/starkflare/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starkflare} (UI pages from scratch), \href{https://github.com/kkrt-labs/kakarot-rpc/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Kakarot}, \href{https://github.com/dojoengine/dojo/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Dojo}, \href{https://github.com/keep-starknet-strange/joyboy/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Joyboy}, \href{https://github.com/lfglabs-dev/starknet.quest/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starknet-Quest}, \href{https://github.com/horuslabsio/Starknet-Scaffold/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{Starknet-Scaffold} and \href{https://github.com/AFK-AlignedFamKernel/afk_monorepo/pulls?q=is\%3Apr+is\%3Aclosed+author\%3Abhavyagosai}{AFK}.}
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------------
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeSubItem{\href{https://pasteez.bhavyagosai.com/}{Pasteez}}
+    {Code snippet sharing with syntax highlighting, AES-256 encryption and export as images. \textbf{Tech: React.js, Framer Motion, MongoDB, Express.js}}
+  \resumeSubItem{\href{https://cinemacrate.bhavyagosai.com/}{CinemaCrate}}
+    {Movie and TV database on the TMDB API, built from scratch. \textbf{Tech: HTML, CSS, JavaScript}}
+\resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Charotar University of Science and Technology}{Anand, Gujarat, India}
+    {Bachelor of Technology - Computer Engineering; CGPA: 9.6}{July 2019 - June 2023}
+\resumeSubHeadingListEnd
+
+\end{document}

@@ -1,3 +1,4 @@
+import BlockwillLogo from "@/logos/BlockwillLogo";
 import BytebeamLogo from "@/logos/BytebeamLogo";
 import LfiLogo from "@/logos/LfiLogo";
 import OnlydustLogo from "@/logos/OnlydustLogo";
@@ -11,12 +12,34 @@ export const menuItems = ["Home", "About", "Work", "Contact"];
 
 export const laptopLinks = [
   "/resume",
+  "https://blockwill.io/",
   "https://bytebeam.io/",
   "https://lostferry.com/",
   "https://app.onlydust.com/users/bhavyagosai/overview/",
 ];
 
 export const projects = [
+  {
+    name: "BLOCKWILL",
+    designation: "Head of Product",
+    workType: "Full-time",
+    duration: "Jan 2025 - Present",
+    location: "Dubai, UAE",
+    description:
+      "Digital inheritance platform that makes sure your life's work reaches the right people, at the right time.",
+    subDescription: (
+      <>
+        Leading product and engineering for SecureVault, DigiWish and
+        VaultRelay: a zero-knowledge vault encrypted on the owner&apos;s device,
+        wishes anchored on the Polygon blockchain, and conditional release to
+        beneficiaries. Built an AI legacy-planning copilot with a voice agent,
+        a KYC/AML compliance platform, the web and mobile apps, and the CI/CD,
+        security and infrastructure behind them.
+      </>
+    ),
+    logo: <BlockwillLogo className="w-[25rem] h-[25rem]" />,
+    link: "https://blockwill.io/",
+  },
   {
     name: "BYTEBEAM",
     designation: "SDE - I",
@@ -43,7 +66,7 @@ export const projects = [
     name: "LFI",
     designation: "Frontend Developer",
     workType: "Remote",
-    duration: "Jul 2022 - Mar 2024",
+    duration: "Jan 2022 - May 2023",
     location: "Mumbai, India",
     description:
       "Lost Ferry Interactive makes video games and enterprise software.",

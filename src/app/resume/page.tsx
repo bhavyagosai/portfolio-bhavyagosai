@@ -4,10 +4,12 @@ import { redirect } from "next/navigation";
 export const metadata: Metadata = {
   title: "Resume | Bhavya Gosai",
   description:
-    "Download the resume of Bhavya Gosai - frontend developer, creative engineer, and product-focused builder.",
+    "Download the resume of Bhavya Gosai - Head of Product at BlockWill, product-minded engineer and creative developer.",
   keywords: [
     "Bhavya Gosai",
     "Bhavya Gosai resume",
+    "head of product",
+    "BlockWill",
     "frontend developer",
     "creative developer",
     "web developer portfolio",
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Resume | Bhavya Gosai",
     description:
-      "Take a look at Bhavya Gosai's resume - React, Next.js, and creative web experiences.",
+      "Take a look at Bhavya Gosai's resume - product leadership at BlockWill, React, Next.js, AI and creative web experiences.",
     url: "https://bhavyagosai.com/resume",
     siteName: "Bhavya Gosai",
     type: "website",
