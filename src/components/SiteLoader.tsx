@@ -41,7 +41,11 @@ export default function SiteLoader() {
         // setLoadingPercentage(currentValue);
       }
 
-      let delay = Math.floor(Math.random() * 200) + 50;
+      // phones count up faster (~1s instead of ~3s)
+      let delay =
+        window.innerWidth < 768
+          ? Math.floor(Math.random() * 60) + 20
+          : Math.floor(Math.random() * 200) + 50;
       setTimeout(updateCounter, delay);
     };
     updateCounter();
