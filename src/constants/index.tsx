@@ -39,80 +39,92 @@ export const projects = [
           BlockWill
           <span className="underline-bar" />
         </a>
-        . Built{" "}
-        <a
-          href="https://blockwill.io/#products"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative underline-animation active"
-        >
-          SecureVault
-          <span className="underline-bar" />
-        </a>
-        , a zero-knowledge vault with browser-side AES-256-GCM envelope
-        encryption, keys derived from passkeys and hardware keys through the
-        WebAuthn PRF extension and HKDF, OPAQUE password login and HMAC-SHA256
-        blind indexes;{" "}
-        <a
-          href="https://blockwill.io/#products"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative underline-animation active"
-        >
-          DigiWish
-          <span className="underline-bar" />
-        </a>
-        , wishes fingerprinted with SHA-256 and anchored on Polygon; and{" "}
-        <a
-          href="https://blockwill.io/#products"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative underline-animation active"
-        >
-          VaultRelay
-          <span className="underline-bar" />
-        </a>
-        , conditional release to beneficiaries. Also shipped{" "}
-        <a
-          href="https://aile.blockwill.io/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative underline-animation active"
-        >
-          AILE
-          <span className="underline-bar" />
-        </a>
-        , an AI legacy-planning copilot with a voice agent,{" "}
-        <a
-          href="https://emaracomply.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative underline-animation active"
-        >
-          EmaraComply
-          <span className="underline-bar" />
-        </a>
-        , a KYC/AML compliance platform for the UAE, the{" "}
-        <a
-          href="https://partner.blockwill.io/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative underline-animation active"
-        >
-          Partner Portal
-          <span className="underline-bar" />
-        </a>
-        , the{" "}
-        <a
-          href="https://demo.blockwill.io/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative underline-animation active"
-        >
-          live demo
-          <span className="underline-bar" />
-        </a>
-        , the web and mobile apps, and the CI/CD and security behind them.
+        .
+        <ul className="mt-4 space-y-3 list-disc pl-7">
+          <li>
+            <a
+              href="https://blockwill.io/#products"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative underline-animation active"
+            >
+              SecureVault
+              <span className="underline-bar" />
+            </a>
+            : zero-knowledge vault with browser-side AES-256-GCM envelope encryption, keys from passkeys and hardware keys via WebAuthn PRF and HKDF, and OPAQUE login.
+          </li>
+          <li>
+            <a
+              href="https://blockwill.io/#products"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative underline-animation active"
+            >
+              DigiWish
+              <span className="underline-bar" />
+            </a>
+            : wishes fingerprinted with SHA-256 and anchored on Polygon.
+          </li>
+          <li>
+            <a
+              href="https://blockwill.io/#products"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative underline-animation active"
+            >
+              VaultRelay
+              <span className="underline-bar" />
+            </a>
+            : conditional release of the vault to beneficiaries.
+          </li>
+          <li>
+            <a
+              href="https://aile.blockwill.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative underline-animation active"
+            >
+              AILE
+              <span className="underline-bar" />
+            </a>
+            : AI legacy-planning copilot with a voice agent.
+          </li>
+          <li>
+            <a
+              href="https://emaracomply.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative underline-animation active"
+            >
+              EmaraComply
+              <span className="underline-bar" />
+            </a>
+            : KYC/AML compliance platform for the UAE.
+          </li>
+          <li>
+            The{" "}
+            <a
+              href="https://partner.blockwill.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative underline-animation active"
+            >
+              Partner Portal
+              <span className="underline-bar" />
+            </a>
+            , the{" "}
+            <a
+              href="https://demo.blockwill.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative underline-animation active"
+            >
+              live demo
+              <span className="underline-bar" />
+            </a>
+            , web and mobile apps, and the CI/CD and security behind them.
+          </li>
+        </ul>
       </>
     ),
     logo: <BlockwillLogo className="w-[25rem] h-[25rem]" />,

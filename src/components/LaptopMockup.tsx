@@ -272,7 +272,7 @@ export default function LaptopMockup() {
       const containerMoveTl = gsap.timeline({ paused: true }).to(
         containerRef.current,
         {
-          xPercent: isSmallLaptop ? -75 : -110,
+          xPercent: isSmallLaptop ? -75 : -84.6,
           yPercent: 10,
           ease: "none",
         },
@@ -332,7 +332,7 @@ export default function LaptopMockup() {
       const containerMoveBackTl = gsap.timeline({ paused: true }).to(
         containerRef.current,
         {
-          xPercent: 10,
+          xPercent: isSmallLaptop ? 10 : 7.7,
           ease: "none",
         },
         0
@@ -622,10 +622,31 @@ export default function LaptopMockup() {
       }
     });
 
+    // The canvas is click-through so it never covers page links; hover and
+    // clicks are tracked on the window and tested against the canvas rect.
+    const isInsideCanvas = (event: MouseEvent, rect: DOMRect) =>
+      event.clientX >= rect.left &&
+      event.clientX <= rect.right &&
+      event.clientY >= rect.top &&
+      event.clientY <= rect.bottom;
+
+    let pointerShown = false;
+
     const checkHover = (event: MouseEvent) => {
       if (isTouchScreen) return;
 
       const rect = renderer.domElement.getBoundingClientRect();
+      if (!isInsideCanvas(event, rect)) {
+        if (hovered) {
+          hovered = false;
+          onLaptopLeave();
+        }
+        if (pointerShown) {
+          pointerShown = false;
+          document.body.style.cursor = "";
+        }
+        return;
+      }
       mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
       mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
@@ -649,14 +670,18 @@ export default function LaptopMockup() {
       const screenIntersects = screenMesh
         ? raycaster.intersectObject(screenMesh, true)
         : [];
-      renderer.domElement.style.cursor =
-        screenIntersects.length > 0 ? "pointer" : "default";
+      const overScreen = screenIntersects.length > 0;
+      if (overScreen !== pointerShown) {
+        pointerShown = overScreen;
+        document.body.style.cursor = overScreen ? "pointer" : "";
+      }
     };
 
     const onClick = (event: MouseEvent) => {
       if (!screenMesh || !camera || !renderer) return;
 
       const rect = renderer.domElement.getBoundingClientRect();
+      if (!isInsideCanvas(event, rect)) return;
 
       mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
       mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
@@ -686,21 +711,22 @@ export default function LaptopMockup() {
     };
     tick();
 
-    renderer.domElement.addEventListener("click", onClick);
+    window.addEventListener("click", onClick);
     window.addEventListener("resize", resize);
 
     if (!isTouchScreen && isDesktop)
-      renderer.domElement.addEventListener("pointermove", checkHover);
+      window.addEventListener("pointermove", checkHover);
 
     renderer.domElement.style.touchAction = "manipulation";
-    renderer.domElement.style.pointerEvents = "auto";
+    renderer.domElement.style.pointerEvents = "none";
 
     teardownRef.current = () => {
       cancelAnimationFrame(frameId);
       if (!isTouchScreen && isDesktop)
-        renderer.domElement.removeEventListener("pointermove", checkHover);
+        window.removeEventListener("pointermove", checkHover);
 
-      renderer.domElement.removeEventListener("click", onClick);
+      window.removeEventListener("click", onClick);
+      document.body.style.cursor = "";
       window.removeEventListener("resize", resize);
       container.removeChild(renderer.domElement);
       renderer.dispose();
@@ -731,7 +757,7 @@ export default function LaptopMockup() {
     <div
       ref={containerRef}
       className={cn(
-        "hidden laptop-mockup lg:block fixed top-0 right-[-15rem] xl:right-[-5rem] opacity-0 w-3/4 xl:w-1/2 h-screen z-10"
+        "hidden laptop-mockup lg:block fixed top-0 right-[-15rem] xl:right-[calc(-5rem-7.5vw)] opacity-0 w-3/4 xl:w-[65vw] h-screen z-10 pointer-events-none"
       )}
     />
   );

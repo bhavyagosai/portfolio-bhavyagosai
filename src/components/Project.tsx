@@ -46,7 +46,7 @@ export default function Project(props: ProjectProps) {
   const durationRef = useRef<HTMLParagraphElement>(null);
   const locationRef = useRef<HTMLParagraphElement>(null);
   const descriptionRef = useRef<HTMLParagraphElement>(null);
-  const subDescriptionRef = useRef<HTMLParagraphElement>(null);
+  const subDescriptionRef = useRef<HTMLDivElement>(null);
 
   const nameSplitRef = useRef<SplitText | null>(null);
   const designationSplitRef = useRef<SplitText | null>(null);
@@ -122,6 +122,8 @@ export default function Project(props: ProjectProps) {
           type: "lines",
           autoSplit: true,
           mask: "lines",
+          // keep list items whole so a wrapped point does not get a bullet per line
+          deepSlice: !subDescriptionRef.current?.querySelector("li"),
         }
       );
 
@@ -478,12 +480,12 @@ export default function Project(props: ProjectProps) {
       >
         {props.description}
       </p>
-      <p
+      <div
         ref={subDescriptionRef}
         className="mt-5 text-xl opacity-0 z-2 sm:text-2xl font-pprightgrotesk-wide"
       >
         {props.subDescription}
-      </p>
+      </div>
     </div>
   );
 }
