@@ -100,7 +100,8 @@
   \textbf{$\bullet$ Frontend \& Mobile}: & Next.js, React.js, React Native (Expo), Capacitor, Vue.js, Redux, TailwindCSS, three.js, GSAP \\
   \textbf{$\bullet$ Backend \& Data}: & Node.js, tRPC, Prisma, Fastify, Express.js, PostgreSQL, MongoDB, GraphQL \\
   \textbf{$\bullet$ AI}: & Claude (Anthropic SDK), Azure OpenAI, Vercel AI SDK, MCP, ElevenLabs voice agents, LLM evals \\
-  \textbf{$\bullet$ Infra \& Security}: & Docker, GitHub Actions, Azure, AWS, Vercel, Linux, E2E encryption, OPAQUE, passkeys \\
+  \textbf{$\bullet$ Cryptography}: & AES-256-GCM, envelope encryption, HKDF, PBKDF2, WebAuthn PRF, OPAQUE, HMAC-SHA256 \\
+  \textbf{$\bullet$ Infra}: & Docker, GitHub Actions, Azure, AWS, Vercel, Linux, Polygon \\
 \end{tabularx}}
 \vspace{-4pt}
 
@@ -112,20 +113,22 @@
     {\href{https://blockwill.io/}{BlockWill}}{Dubai, UAE}
     {Head of Product}{Jan 2025 - Present}
     \resumeItemListStart
-      \resumeItem{Product Leadership}
-        {Lead product for a \textbf{digital inheritance platform} for families and high-net-worth owners across the UAE and India (\textbf{SecureVault, DigiWish, VaultRelay}). Own the roadmap, user flows, release triage and QA, and remain the \textbf{top contributor to the core app (3,600+ commits)}.}
-      \resumeItem{Zero-Knowledge Vault}
-        {Shipped \textbf{client-side encryption}: vault files are encrypted on the owner's device, so even BlockWill cannot read them. Added \textbf{OPAQUE} password login, \textbf{passkeys}, field-level \textbf{AES-256} encryption with searchable hashes, KYC and re-verification on sensitive actions, and led the fixes for an \textbf{external security audit}.}
+      \resumeItem{Product \& Team Leadership}
+        {Lead the product and engineering team behind \href{https://blockwill.io/}{BlockWill}, a \textbf{digital inheritance platform} for families and high-net-worth owners across the UAE and India (\href{https://blockwill.io/\#products}{SecureVault}, \href{https://blockwill.io/\#products}{DigiWish}, \href{https://blockwill.io/\#products}{VaultRelay}, \href{https://demo.blockwill.io/}{live demo}). Own the roadmap, user flows, release triage and QA.}
+      \resumeItem{Zero-Knowledge Encryption}
+        {Designed \textbf{browser-side, zero-knowledge encryption} on the Web Crypto API: every file is sealed with \textbf{AES-256-GCM} (unique 96-bit IV) under a per-vault master key using \textbf{envelope encryption}. The master key is wrapped by a \textbf{Key Encryption Key} derived from the \textbf{WebAuthn PRF extension} of the owner's passkey or hardware key (YubiKey) via \textbf{HKDF} (NIST SP 800-56C), with a \textbf{PBKDF2-SHA256 (600k iterations)} path for the BlockWill Secret. The server only ever holds ciphertext and wrapped keys.}
+      \resumeItem{Authentication \& Data Protection}
+        {\textbf{OPAQUE (aPAKE)} login so passwords never reach the server, \textbf{passkeys (WebAuthn / FIDO2)}, server-side \textbf{field-level AES-256-GCM} encryption of PII with \textbf{HMAC-SHA256 blind indexes} for search, re-authentication on sensitive actions, and remediation of an \textbf{external security audit}.}
       \resumeItem{Verified Wishes \& Conditional Release}
-        {Built \textbf{DigiWish}, signed wishes anchored on the \textbf{Polygon} blockchain with a Certificate of Immutability, and \textbf{VaultRelay}, which releases access to beneficiaries on executor declaration, inactivity or a \textbf{dead man's switch}, with a cooldown to cancel false triggers.}
-      \resumeItem{Multi-Platform}
-        {Web app, PWA, \textbf{Capacitor iOS/Android} builds and an \textbf{Expo mobile app}, plus subscription billing and an \textbf{advisor partner portal} with referral plans.}
+        {\textbf{DigiWish} fingerprints signed wishes with \textbf{SHA-256} and anchors them on the \textbf{Polygon} blockchain with a Certificate of Immutability. \textbf{VaultRelay} releases access on executor declaration, inactivity or a \textbf{dead man's switch}, re-encrypting assets from the owner's master key into a per-beneficiary Legacy Vault key.}
+      \resumeItem{Platform}
+        {Web app, PWA, \textbf{Capacitor iOS/Android} and an \textbf{Expo mobile app}, subscription billing, the advisor \href{https://partner.blockwill.io/}{Partner Portal}, and the \href{https://blockwill.io/}{blockwill.io} site with a \href{https://blockwill.io/developers}{developer API and MCP endpoint} for AI agents.}
       \resumeItem{AI Legacy Expert}
-        {Built a \textbf{guided legacy-planning copilot} for the UAE and India: a deterministic \textbf{rule engine} over jurisdiction knowledge packs decides outcomes while the LLM only converses and explains. \textbf{Claude and Azure OpenAI} adapters, an \textbf{ElevenLabs voice agent}, encrypted sessions, PDF reports and an \textbf{evaluation harness} with simulated clients.}
-      \resumeItem{New Products}
-        {Built a \textbf{KYC/AML compliance platform} for UAE compliance officers (sanctions and PEP screening, registry checks, \textbf{OCR} on passports and Emirates IDs, tamper-evident evidence ledger) and the \href{https://blockwill.io/}{blockwill.io} marketing site (Next.js, three.js, SEO and AI-crawler readiness).}
+        {Built \href{https://aile.blockwill.io/}{AILE}, a \textbf{guided legacy-planning copilot} for the UAE and India: a deterministic \textbf{rule engine} decides outcomes while the LLM only converses and explains. \textbf{Claude and Azure OpenAI} adapters, an \textbf{ElevenLabs voice agent}, \textbf{AES-256-GCM encrypted sessions}, PDF reports and an \textbf{evaluation harness}.}
+      \resumeItem{EmaraComply}
+        {Built \href{https://emaracomply.com/}{EmaraComply}, a \textbf{KYC/AML compliance platform} for UAE firms: sanctions and PEP screening, registry checks, \textbf{OCR} on passports and Emirates IDs, and a \textbf{tamper-evident evidence ledger}.}
       \resumeItem{Engineering Platform}
-        {Set up \textbf{CI/CD on self-hosted Azure runners} with signed releases and one-step rollback, a self-hosted project tracker with a GitHub bridge, nightly off-site \textbf{backups with restore drills}, and internal \textbf{AI agent tools} for the team.}
+        {\textbf{CI/CD on self-hosted Azure runners} with \textbf{signed releases} and one-step rollback, nightly off-site \textbf{backups with restore drills}, and internal \textbf{AI agent tools} for the team.}
     \resumeItemListEnd
 
   \resumeSubheading
@@ -164,7 +167,7 @@
 \section{Projects}
 \resumeSubHeadingListStart
   \resumeSubItem{\href{https://pasteez.bhavyagosai.com/}{Pasteez}}
-    {Code snippet sharing with syntax highlighting, AES-256 encryption and export as images. \textbf{Tech: React.js, Framer Motion, MongoDB, Express.js}}
+    {Encrypted (AES-256) code snippet sharing with syntax highlighting and image export. \textbf{Tech: React, MongoDB}}
   \resumeSubItem{\href{https://cinemacrate.bhavyagosai.com/}{CinemaCrate}}
     {Movie and TV database on the TMDB API, built from scratch. \textbf{Tech: HTML, CSS, JavaScript}}
 \resumeSubHeadingListEnd

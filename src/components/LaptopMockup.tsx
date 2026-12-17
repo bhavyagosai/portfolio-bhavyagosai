@@ -82,7 +82,7 @@ export default function LaptopMockup() {
 
     // Materials
     const texLoader = new THREE.TextureLoader();
-    const screenTex = texLoader.load("/macbook-screen-texture.png", (tex) => {
+    const screenTex = texLoader.load("/macbook-screen-texture.jpg", (tex) => {
       tex.flipY = false;
       tex.wrapS = THREE.RepeatWrapping;
       tex.repeat.y = (tex.image.width / tex.image.height / 29.4) * 20;
@@ -247,7 +247,7 @@ export default function LaptopMockup() {
             y: 0,
           },
           {
-            y: 0.291,
+            y: 0.255,
             ease: "power2.inOut",
           }
         );
@@ -259,10 +259,10 @@ export default function LaptopMockup() {
         .fromTo(
           screenTex.offset,
           {
-            y: 0.36,
+            y: 0.315,
           },
           {
-            y: 0.871,
+            y: 0.8875,
             ease: "none",
           }
         );
@@ -514,7 +514,7 @@ export default function LaptopMockup() {
         },
         onLeaveBack: () => {
           gsap.set(screenTex.offset, {
-            y: 0.291,
+            y: 0.255,
           });
           gsap.to(laptopLidProgress, {
             value: 0.7,
@@ -527,7 +527,7 @@ export default function LaptopMockup() {
         },
         onLeave: () => {
           gsap.set(screenTex.offset, {
-            y: 0.36,
+            y: 0.315,
           });
           gsap.to(laptopLidProgress, {
             value: 0.7,

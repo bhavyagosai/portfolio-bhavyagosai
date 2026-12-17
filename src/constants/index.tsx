@@ -29,12 +29,90 @@ export const projects = [
       "Digital inheritance platform that makes sure your life's work reaches the right people, at the right time.",
     subDescription: (
       <>
-        Leading product and engineering for SecureVault, DigiWish and
-        VaultRelay: a zero-knowledge vault encrypted on the owner&apos;s device,
-        wishes anchored on the Polygon blockchain, and conditional release to
-        beneficiaries. Built an AI legacy-planning copilot with a voice agent,
-        a KYC/AML compliance platform, the web and mobile apps, and the CI/CD,
-        security and infrastructure behind them.
+        Leading the product and engineering team behind{" "}
+        <a
+          href="https://blockwill.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative underline-animation active"
+        >
+          BlockWill
+          <span className="underline-bar" />
+        </a>
+        . Built{" "}
+        <a
+          href="https://blockwill.io/#products"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative underline-animation active"
+        >
+          SecureVault
+          <span className="underline-bar" />
+        </a>
+        , a zero-knowledge vault with browser-side AES-256-GCM envelope
+        encryption, keys derived from passkeys and hardware keys through the
+        WebAuthn PRF extension and HKDF, OPAQUE password login and HMAC-SHA256
+        blind indexes;{" "}
+        <a
+          href="https://blockwill.io/#products"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative underline-animation active"
+        >
+          DigiWish
+          <span className="underline-bar" />
+        </a>
+        , wishes fingerprinted with SHA-256 and anchored on Polygon; and{" "}
+        <a
+          href="https://blockwill.io/#products"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative underline-animation active"
+        >
+          VaultRelay
+          <span className="underline-bar" />
+        </a>
+        , conditional release to beneficiaries. Also shipped{" "}
+        <a
+          href="https://aile.blockwill.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative underline-animation active"
+        >
+          AILE
+          <span className="underline-bar" />
+        </a>
+        , an AI legacy-planning copilot with a voice agent,{" "}
+        <a
+          href="https://emaracomply.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative underline-animation active"
+        >
+          EmaraComply
+          <span className="underline-bar" />
+        </a>
+        , a KYC/AML compliance platform for the UAE, the{" "}
+        <a
+          href="https://partner.blockwill.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative underline-animation active"
+        >
+          Partner Portal
+          <span className="underline-bar" />
+        </a>
+        , the{" "}
+        <a
+          href="https://demo.blockwill.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative underline-animation active"
+        >
+          live demo
+          <span className="underline-bar" />
+        </a>
+        , the web and mobile apps, and the CI/CD and security behind them.
       </>
     ),
     logo: <BlockwillLogo className="w-[25rem] h-[25rem]" />,
@@ -168,6 +246,36 @@ export const projects = [
 ];
 
 export const minorProjects = [
+  {
+    name: "AILE",
+    type: "BlockWill",
+    year: "2026",
+    link: "https://aile.blockwill.io/",
+  },
+  {
+    name: "EmaraComply",
+    type: "BlockWill",
+    year: "2026",
+    link: "https://emaracomply.com/",
+  },
+  {
+    name: "BlockWill Partner Portal",
+    type: "BlockWill",
+    year: "2026",
+    link: "https://partner.blockwill.io/",
+  },
+  {
+    name: "BlockWill Demo",
+    type: "BlockWill",
+    year: "2025",
+    link: "https://demo.blockwill.io/",
+  },
+  {
+    name: "BlockWill",
+    type: "BlockWill",
+    year: "2025",
+    link: "https://blockwill.io/",
+  },
   {
     name: "Flameback Capital",
     type: "Client",
