@@ -1,17 +1,14 @@
 import localFont from "next/font/local";
 
+// Only the faces the site renders. Above-the-fold faces are preloaded;
+// the rest load on first use.
+
 export const migra = localFont({
   src: [
-    { path: "../fonts/Migra-Extrabold.otf", weight: "800", style: "normal" },
+    { path: "../fonts/Migra-Extrabold.woff2", weight: "800", style: "normal" },
     {
-      path: "../fonts/MigraItalic-ExtraboldItalic.otf",
+      path: "../fonts/MigraItalic-ExtraboldItalic.woff2",
       weight: "800",
-      style: "italic",
-    },
-    { path: "../fonts/Migra-Extralight.otf", weight: "200", style: "normal" },
-    {
-      path: "../fonts/MigraItalic-ExtralightItalic.otf",
-      weight: "200",
       style: "italic",
     },
   ],
@@ -20,44 +17,11 @@ export const migra = localFont({
   preload: true,
 });
 
-export const pp_fragment_glare = localFont({
-  src: [
-    {
-      path: "../fonts/PPFragment-GlareExtraBold.otf",
-      weight: "800",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPFragment-GlareLight.otf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPFragment-GlareRegular.otf",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  display: "swap",
-  variable: "--font-ppfragment-glare",
-  preload: true,
-});
-
 export const pp_fragment_sans = localFont({
   src: [
     {
-      path: "../fonts/PPFragment-SansExtraBold.otf",
+      path: "../fonts/PPFragment-SansExtraBold.woff2",
       weight: "800",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPFragment-SansLight.otf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPFragment-SansRegular.otf",
-      weight: "400",
       style: "normal",
     },
   ],
@@ -66,120 +30,41 @@ export const pp_fragment_sans = localFont({
   preload: true,
 });
 
-export const pp_fragment_serif = localFont({
-  src: [
-    {
-      path: "../fonts/PPFragment-SerifExtraBold.otf",
-      weight: "800",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPFragment-SerifLight.otf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPFragment-SerifRegular.otf",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  display: "swap",
-  variable: "--font-ppfragment-serif",
-  preload: true,
-});
-
-export const pp_neuecorp_compact = localFont({
-  src: [
-    {
-      path: "../fonts/PPNeueCorp-CompactMedium.otf",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPNeueCorp-CompactUltrabold.otf",
-      weight: "900",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPNeueCorp-CompactUltralight.otf",
-      weight: "200",
-      style: "normal",
-    },
-  ],
-  display: "swap",
-  variable: "--font-ppneuecorp-compact",
-  preload: true,
-});
-
 export const pp_neuecorp = localFont({
   src: [
     {
-      path: "../fonts/PPNeueCorp-NormalMedium.otf",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPNeueCorp-NormalUltrabold.otf",
+      path: "../fonts/PPNeueCorp-NormalUltrabold.woff2",
       weight: "900",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPNeueCorp-NormalUltralight.otf",
-      weight: "200",
       style: "normal",
     },
   ],
   display: "swap",
   variable: "--font-ppneuecorp",
-  preload: true,
-});
-
-export const pp_right_grotesk_compact = localFont({
-  src: [
-    {
-      path: "../fonts/PPRightGrotesk-CompactBlack.otf",
-      weight: "900",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPRightGrotesk-CompactDark.otf",
-      weight: "800",
-      style: "normal",
-    },
-  ],
-  display: "swap",
-  variable: "--font-pprightgrotesk-compact",
-  preload: true,
+  preload: false,
 });
 
 export const pp_right_grotesk = localFont({
   src: [
     {
-      path: "../fonts/PPRightGrotesk-Light.otf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPRightGrotesk-Medium.otf",
+      path: "../fonts/PPRightGrotesk-Medium.woff2",
       weight: "500",
       style: "normal",
     },
   ],
   display: "swap",
   variable: "--font-pprightgrotesk",
-  preload: true,
+  preload: false,
 });
 
 export const pp_right_grotesk_wide = localFont({
   src: [
     {
-      path: "../fonts/PPRightGrotesk-WideBlack.otf",
+      path: "../fonts/PPRightGrotesk-WideBlack.woff2",
       weight: "900",
       style: "normal",
     },
     {
-      path: "../fonts/PPRightGrotesk-WideMedium.otf",
+      path: "../fonts/PPRightGrotesk-WideMedium.woff2",
       weight: "500",
       style: "normal",
     },

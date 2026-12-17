@@ -11,17 +11,16 @@ function debounce(fn: () => void, delay: number) {
 
 // Main responsive hook
 export function useResponsiveBreakpoints() {
-  const getWidth = () =>
-    typeof window !== "undefined" ? window.innerWidth : 1024;
-
-  const [width, setWidth] = useState(getWidth());
+  // Server and first client render share the same value so hydration matches;
+  // the real width is measured right after mount.
+  const [width, setWidth] = useState(0);
 
   useEffect(() => {
     const handleResize = debounce(() => {
       setWidth(window.innerWidth);
     }, 150);
 
-    handleResize(); // initialize on mount
+    setWidth(window.innerWidth); // initialize on mount
     window.addEventListener("resize", handleResize);
     window.addEventListener("orientationchange", handleResize);
 

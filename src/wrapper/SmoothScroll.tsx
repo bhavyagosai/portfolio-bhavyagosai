@@ -24,7 +24,7 @@ function SmoothScroll({ children }: Props) {
     gsap.ticker.add(update);
 
     return () => gsap.ticker.remove(update);
-  }, []);
+  }, [isMobile]);
   return (
     <>
       {!isMobile && (

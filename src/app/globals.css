@@ -12,15 +12,11 @@
 
   --font-migra: var(--font-migra);
 
-  --font-ppfragment-glare: var(--font-ppfragment-glare);
   --font-ppfragment-sans: var(--font-ppfragment-sans);
-  --font-ppfragment-serif: var(--font-ppfragment-serif);
 
-  --font-ppneuecorp-compact: var(--font-ppneuecorp-compact);
   --font-ppneuecorp: var(--font-ppneuecorp);
 
   --font-pprightgrotesk: var(--font-pprightgrotesk);
-  --font-pprightgrotesk-compact: var(--font-pprightgrotesk-compact);
   --font-pprightgrotesk-wide: var(--font-pprightgrotesk-wide);
 }
 

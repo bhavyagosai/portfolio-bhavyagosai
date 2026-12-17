@@ -3,13 +3,9 @@ import { Analytics } from "@vercel/analytics/react";
 import { siteConfig } from "@/config/site";
 import {
   migra,
-  pp_fragment_glare,
   pp_fragment_sans,
-  pp_fragment_serif,
-  pp_neuecorp_compact,
   pp_neuecorp,
   pp_right_grotesk,
-  pp_right_grotesk_compact,
   pp_right_grotesk_wide,
 } from "@/utils/fonts";
 import "./globals.css";
@@ -131,13 +127,9 @@ export default function RootLayout({
         tabIndex={-1}
         className={cn(
           migra.variable,
-          pp_fragment_glare.variable,
           pp_fragment_sans.variable,
-          pp_fragment_serif.variable,
-          pp_neuecorp_compact.variable,
           pp_neuecorp.variable,
           pp_right_grotesk.variable,
-          pp_right_grotesk_compact.variable,
           pp_right_grotesk_wide.variable,
           "relative antialiased w-screen bg-background overflow-x-hidden overflow-y-auto no-scroll"
         )}

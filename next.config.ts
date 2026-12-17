@@ -1,13 +1,15 @@
 import type { NextConfig } from "next";
 
+// Laptop scene assets are not content-hashed: rename the file when it changes.
+const longCache = "public, max-age=2592000, stale-while-revalidate=86400";
+
 const nextConfig: NextConfig = {
-  async redirects() {
+  async headers() {
     return [
-      // {
-      //   source: "/resume",
-      //   destination: "/Bhavya_Gosai_Resume.pdf",
-      //   permanent: false,
-      // },
+      {
+        source: "/:file(mac-noUv\\.glb|macbook-screen-texture\\.webp|keyboard-overlay\\.webp)",
+        headers: [{ key: "Cache-Control", value: longCache }],
+      },
     ];
   },
 };

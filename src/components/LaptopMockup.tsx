@@ -34,13 +34,15 @@ export default function LaptopMockup() {
   const { isDesktop } = useResponsiveBreakpoints();
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const teardownRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     if (loaded && containerRef.current && isDesktop) startAnimation();
   }, [loaded, isDesktop]);
 
+  // Build the scene once, the first time the viewport measures as desktop.
   useEffect(() => {
-    if (!isDesktop) return;
+    if (!isDesktop || teardownRef.current) return;
 
     const container = containerRef.current!;
     const scene = new THREE.Scene();
@@ -82,7 +84,7 @@ export default function LaptopMockup() {
 
     // Materials
     const texLoader = new THREE.TextureLoader();
-    const screenTex = texLoader.load("/macbook-screen-texture.jpg", (tex) => {
+    const screenTex = texLoader.load("/macbook-screen-texture.webp", (tex) => {
       tex.flipY = false;
       tex.wrapS = THREE.RepeatWrapping;
       tex.repeat.y = (tex.image.width / tex.image.height / 29.4) * 20;
@@ -101,7 +103,7 @@ export default function LaptopMockup() {
     const baseMetal = new THREE.MeshStandardMaterial({ color: 0xcecfd3 });
     const logoMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const cameraMat = new THREE.MeshBasicMaterial({ color: 0x333333 });
-    const keyboardTex = texLoader.load("/keyboard-overlay.png");
+    const keyboardTex = texLoader.load("/keyboard-overlay.webp");
     const keyboardMat = new THREE.MeshBasicMaterial({
       alphaMap: keyboardTex,
       transparent: true,
@@ -674,12 +676,13 @@ export default function LaptopMockup() {
       renderer.setSize(container.clientWidth, container.clientHeight);
     };
 
+    let frameId = 0;
     const tick = () => {
       orbit.update();
       camera.lookAt(0, 0, 0);
       lightHolder.quaternion.copy(camera.quaternion);
       renderer.render(scene, camera);
-      requestAnimationFrame(tick);
+      frameId = requestAnimationFrame(tick);
     };
     tick();
 
@@ -692,15 +695,19 @@ export default function LaptopMockup() {
     renderer.domElement.style.touchAction = "manipulation";
     renderer.domElement.style.pointerEvents = "auto";
 
-    return () => {
+    teardownRef.current = () => {
+      cancelAnimationFrame(frameId);
       if (!isTouchScreen && isDesktop)
         renderer.domElement.removeEventListener("pointermove", checkHover);
 
       renderer.domElement.removeEventListener("click", onClick);
       window.removeEventListener("resize", resize);
       container.removeChild(renderer.domElement);
+      renderer.dispose();
     };
-  }, []);
+  }, [isDesktop]);
+
+  useEffect(() => () => teardownRef.current?.(), []);
 
   function openLinkInNewTab(url: string) {
     const a = document.createElement("a");
