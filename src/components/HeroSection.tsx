@@ -222,23 +222,23 @@ export default function HeroSection() {
           ref={headingRef1}
           className="relative top-[clamp(2rem,11vw,8rem)] lg:top-[6rem] xl:top-[7rem] opacity-0 text-[clamp(3rem,15vw,10rem)] lg:text-[8rem] xl:text-[10rem] italic font-migra font-black mix-blend-difference"
         >
-          Passionate
+          Product
         </h1>
 
         <h1 className="relative text-[clamp(3rem,15vw,10rem)] lg:text-[8rem] xl:text-[10rem] font-pprightgrotesk-wide font-black">
           <span ref={headingRef2} className="opacity-0">
-            Developer
+            Engineer
           </span>
           <div
             ref={headingRef3}
             className={cn(
               "relative top-[3rem] italic opacity-0 text-end text-[clamp(0.8rem,3vw,2rem)] max-w-1/2 ml-auto",
-              "md:absolute md:top-auto md:mt-[-3rem] md:text-start md:ml-1 md:text-[1.1rem] md:max-w-full",
-              "lg:mt-[-3rem] lg:text-sm",
-              "xl:text-lg xl:mt-[-3.5rem]"
+              "md:absolute md:top-auto md:mt-[-0.5rem] md:text-start md:ml-1 md:text-[1.1rem] md:max-w-full",
+              "lg:mt-[-0.5rem] lg:text-sm",
+              "xl:text-lg xl:mt-[-0.5rem]"
             )}
           >
-            Pushing the boundaries of web technologies
+            Leading product at BlockWill, from encrypted vaults to AI
           </div>
         </h1>
       </div>
